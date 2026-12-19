@@ -59,10 +59,10 @@
             description = "Whether this is the primary monitor";
           };
         };
-        default = [];
-        description = "List of monitors attached to this host. Leave empty for headless hosts.";
       }
     );
+    default = [];
+    description = "List of monitors attached to this host. Leave empty for headless hosts.";
   };
 
   config = {
