@@ -4,6 +4,7 @@
       docker.enable = true;
       hyprland.enable = true;
       bluetooth.enable = true;
+      vpn.enable = true;
     };
 
     environment.variables = {
@@ -41,14 +42,6 @@
 
     systemd.enableEmergencyMode = false;
 
-    services.xserver = {
-      layout = "dh,us";
-      extraLayouts.dh = {
-        description = "Colemak-DH ergo";
-        languages = ["eng"];
-        symbolsFile = symbols/colemak_dh;
-      };
-    };
 
     time.timeZone = "America/New_York";
     i18n.defaultLocale = "en_US.UTF-8";

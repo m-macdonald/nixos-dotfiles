@@ -4,6 +4,7 @@
     [
         {
             name = "eDP-1";
+            primary = true;
             mode = {
                 height = 1504;
                 width = 2256;
