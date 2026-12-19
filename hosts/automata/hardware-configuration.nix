@@ -8,16 +8,7 @@
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
-  nixpkgs.overlays = [
-    (final: prev: {
-      mesa = pkgs.unstable.mesa;
-      pkgsi686Linux =
-        prev.pkgsi686Linux
-        // {
-          mesa = pkgs.unstable.pkgsi686Linux.mesa;
-        };
-    })
-  ];
+
   boot = {
     # TODO: Check this periodically to see if nixos has moved linuxPackages_latest
     # to, or beyond, version 6.16. 6.16 is the first version to have the ntsync module that augments wine and proton performance.
@@ -37,8 +28,8 @@
     };
 
     kernelParams = [
-        "amdgpu.sg_display=0"
-        "amdgpu.gfxoff=0"
+      "amdgpu.sg_display=0"
+      "amdgpu.gfxoff=0"
     ];
   };
 
@@ -91,6 +82,11 @@
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware = {
     enableRedistributableFirmware = lib.mkForce true;
+    firmware = [pkgs.linux-firmware];
     cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+    graphics = {
+       enable = true;
+       enable32Bit = true;
+    };
   };
 }
