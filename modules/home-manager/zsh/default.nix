@@ -26,8 +26,6 @@ in {
       history = {
         ignoreDups = true;
       };
-      # Nothing for now, but leaving here so I don't have to find the documentation again.
-      initExtra = '''';
       # Aliases for directories
       # cd ~dots
       dirHashes = {
