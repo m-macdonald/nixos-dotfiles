@@ -20,6 +20,9 @@ in {
   config = mkIf cfg.enable {
     programs.niri = {
       enable = true;
+      # Niri is built from unstable, while Mesa stays on stable.
+      # Unstable Mesa needs a newer glibc than stable apps have, leading to errors
+      package = pkgs.unstable.niri-stable;
       settings = {
         binds = with config.lib.niri.actions; {
           "Mod+Shift+E".action = quit;
@@ -126,6 +129,7 @@ in {
         enable = true;
         extraPortals = with pkgs; [
           xdg-desktop-portal-gtk
+          xdg-desktop-portal-gnome
         ];
       };
     };
