@@ -7,6 +7,9 @@
     unstable = import inputs.nixpkgs-unstable {
       system = final.stdenv.hostPlatform.system;
       config.allowUnfree = true;
+      overlays = [
+         inputs.niri.overlays.niri
+      ];
     };
   };
 
@@ -18,7 +21,6 @@
 
   overlays = [
     overlay-unstable
-    inputs.niri.overlays.niri
   ];
 in
   import inputs.nixpkgs {
